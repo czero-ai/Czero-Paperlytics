@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { login, isUsingCognito } from "../services/authService";
+import { login } from "../services/authService";
 
 const Login = () => {
   const [username, setUsername] = useState("");
