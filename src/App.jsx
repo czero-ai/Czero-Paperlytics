@@ -8,6 +8,7 @@ import { SidebarProvider, useSidebar } from './context/SidebarContext';
 import Sidebar from './components/Sidebar';
 import Dashboard from './components/Dashboard';
 import Login from './components/Login';
+import SignUp from './components/SignUp';
 import GlobalHeader from './components/GlobalHeader';
 
 // Lazy load Analytics page (contains heavy Recharts library)
@@ -65,6 +66,9 @@ function App() {
                 <Routes>
                   {/* Login Route */}
                   <Route path="/login" element={<Login />} />
+
+                  {/* Sign Up Route */}
+                  <Route path="/signup" element={<SignUp />} />
 
                   {/* Protected Routes */}
                   <Route

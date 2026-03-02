@@ -5,7 +5,7 @@
  */
 
 import { Amplify } from 'aws-amplify';
-import { signIn, signOut, getCurrentUser, fetchAuthSession } from 'aws-amplify/auth';
+import { signIn, signOut, signUp as cognitoSignUp, confirmSignUp as cognitoConfirmSignUp, getCurrentUser, fetchAuthSession } from 'aws-amplify/auth';
 
 // Cognito Configuration for Amplify v6
 const cognitoConfig = {
@@ -82,6 +82,95 @@ export async function login(username, password) {
       error: getErrorMessage(error)
     };
   }
+}
+
+/**
+ * Sign up a new user with Cognito
+ *
+ * @param {string} username - User's chosen username
+ * @param {string} email - User's email address
+ * @param {string} password - User's password
+ * @returns {Promise<{success: boolean, error?: string}>}
+ */
+export async function signUp(username, email, password) {
+  console.log('Attempting sign up for user:', username);
+
+  try {
+    const result = await cognitoSignUp({
+      username,
+      password,
+      options: {
+        userAttributes: {
+          email
+        }
+      }
+    });
+
+    console.log('Sign up result:', result);
+
+    return {
+      success: true,
+      isConfirmed: result.isSignUpComplete,
+      nextStep: result.nextStep
+    };
+  } catch (error) {
+    console.error('Cognito sign up error:', error);
+    return {
+      success: false,
+      error: getSignUpErrorMessage(error)
+    };
+  }
+}
+
+/**
+ * Confirm sign up with verification code
+ *
+ * @param {string} username - User's username
+ * @param {string} confirmationCode - Verification code from email
+ * @returns {Promise<{success: boolean, error?: string}>}
+ */
+export async function confirmSignUp(username, confirmationCode) {
+  console.log('Confirming sign up for user:', username);
+
+  try {
+    const result = await cognitoConfirmSignUp({
+      username,
+      confirmationCode
+    });
+
+    console.log('Confirm sign up result:', result);
+
+    return {
+      success: true,
+      isConfirmed: result.isSignUpComplete
+    };
+  } catch (error) {
+    console.error('Confirm sign up error:', error);
+    return {
+      success: false,
+      error: getSignUpErrorMessage(error)
+    };
+  }
+}
+
+/**
+ * Get user-friendly error message for sign up errors
+ * @param {Error} error - Cognito error
+ * @returns {string}
+ */
+function getSignUpErrorMessage(error) {
+  const errorMessages = {
+    'UsernameExistsException': 'Username already exists',
+    'InvalidPasswordException': 'Password does not meet requirements',
+    'InvalidParameterException': 'Invalid email or username format',
+    'CodeMismatchException': 'Invalid verification code',
+    'ExpiredCodeException': 'Verification code has expired',
+    'TooManyRequestsException': 'Too many attempts. Please try again later',
+    'LimitExceededException': 'Too many attempts. Please try again later',
+    'NetworkError': 'Network error. Please check your connection'
+  };
+
+  return errorMessages[error.name] || error.message || 'Sign up failed';
 }
 
 /**

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link, useLocation } from "react-router-dom";
 import { login } from "../services/authService";
 
 const Login = () => {
@@ -10,6 +10,10 @@ const Login = () => {
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // Get success message from sign-up redirect
+  const successMessage = location.state?.message;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -77,6 +81,15 @@ const Login = () => {
           </h2>
 
           <form onSubmit={handleSubmit} className="space-y-6">
+            {/* Success Message (from sign-up) */}
+            {successMessage && (
+              <div className="bg-success-green/20 border border-success-green rounded-lg p-3 animate-slideDown">
+                <p className="text-success-green text-sm font-medium text-center">
+                  {successMessage}
+                </p>
+              </div>
+            )}
+
             {/* Error Message */}
             {error && (
               <div className="bg-warning-red/20 border border-warning-red rounded-lg p-3 animate-slideDown">
@@ -214,6 +227,14 @@ const Login = () => {
                 "Sign In"
               )}
             </button>
+
+            {/* Sign Up Link */}
+            <p className="text-center text-gray-600 dark:text-gray-400 text-sm mt-4">
+              Don't have an account?{" "}
+              <Link to="/signup" className="text-medium-purple hover:text-light-purple font-medium">
+                Sign up
+              </Link>
+            </p>
           </form>
         </div>
 
