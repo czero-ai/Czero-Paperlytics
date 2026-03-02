@@ -37,6 +37,13 @@ export async function login(username, password) {
   console.log('Attempting login for user:', username);
 
   try {
+    // Sign out any existing user first
+    try {
+      await signOut();
+    } catch (e) {
+      // Ignore signout errors - user might not be signed in
+    }
+
     const result = await signIn({ username, password });
     console.log('Sign in result:', result);
 
