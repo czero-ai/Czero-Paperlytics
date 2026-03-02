@@ -6,12 +6,25 @@
 
 import { Amplify } from 'aws-amplify';
 import { signIn, signOut, getCurrentUser, fetchAuthSession } from 'aws-amplify/auth';
-import awsConfig from '../config/aws-exports';
 
-// Initialize Amplify with Cognito configuration
-Amplify.configure({
-  Auth: awsConfig.Auth
-});
+// Cognito Configuration for Amplify v6
+const cognitoConfig = {
+  Auth: {
+    Cognito: {
+      userPoolId: 'us-east-2_tEs8nS25e',
+      userPoolClientId: '6ed6r31sgn80u7bscu3u5q6ndu',
+      loginWith: {
+        username: true,
+        email: false,
+        phone: false
+      }
+    }
+  }
+};
+
+// Initialize Amplify
+Amplify.configure(cognitoConfig);
+console.log('Amplify configured with Cognito');
 
 /**
  * Sign in user with username and password via Cognito
@@ -21,11 +34,15 @@ Amplify.configure({
  * @returns {Promise<{success: boolean, user?: object, error?: string}>}
  */
 export async function login(username, password) {
+  console.log('Attempting login for user:', username);
+
   try {
     const result = await signIn({ username, password });
+    console.log('Sign in result:', result);
 
     if (result.isSignedIn) {
       const user = await getCurrentUser();
+      console.log('User signed in:', user);
       return {
         success: true,
         user: {
@@ -37,6 +54,17 @@ export async function login(username, password) {
 
     // Handle additional challenges (MFA, new password required, etc.)
     if (result.nextStep) {
+      console.log('Additional step required:', result.nextStep);
+
+      // Handle NEW_PASSWORD_REQUIRED challenge
+      if (result.nextStep.signInStep === 'CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED') {
+        return {
+          success: false,
+          nextStep: result.nextStep,
+          error: 'You need to set a new password. Please contact administrator.'
+        };
+      }
+
       return {
         success: false,
         nextStep: result.nextStep,
@@ -47,6 +75,8 @@ export async function login(username, password) {
     return { success: false, error: 'Sign in failed' };
   } catch (error) {
     console.error('Cognito sign in error:', error);
+    console.error('Error name:', error.name);
+    console.error('Error message:', error.message);
     return {
       success: false,
       error: getErrorMessage(error)
@@ -124,7 +154,8 @@ function getErrorMessage(error) {
     'InvalidPasswordException': 'Password does not meet requirements',
     'TooManyRequestsException': 'Too many attempts. Please try again later',
     'LimitExceededException': 'Too many attempts. Please try again later',
-    'NetworkError': 'Network error. Please check your connection'
+    'NetworkError': 'Network error. Please check your connection',
+    'InvalidParameterException': 'Invalid parameters provided'
   };
 
   return errorMessages[error.name] || error.message || 'Authentication failed';
