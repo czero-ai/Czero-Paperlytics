@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { verifyCredentials } from "../config/auth";
+import { login, isUsingCognito } from "../services/authService";
 
 const Login = () => {
   const [username, setUsername] = useState("");
@@ -16,13 +16,12 @@ const Login = () => {
     setIsLoading(true);
     setError("");
 
-    // Verify credentials
-    const isValid = await verifyCredentials(username, password);
+    // Authenticate using authService (Cognito or local fallback)
+    const result = await login(username, password);
 
-    if (!isValid) {
-      // Invalid credentials
+    if (!result.success) {
       setIsLoading(false);
-      setError("Invalid username or password");
+      setError(result.error || "Invalid username or password");
       return;
     }
 
@@ -35,7 +34,7 @@ const Login = () => {
     // Store auth flag, username and navigate after fade-out completes
     setTimeout(() => {
       localStorage.setItem("isAuthenticated", "true");
-      localStorage.setItem("username", username);
+      localStorage.setItem("username", result.user?.username || username);
       navigate("/dashboard");
     }, 1400);
   };
