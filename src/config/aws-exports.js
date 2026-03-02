@@ -16,7 +16,7 @@ const awsConfig = {
   Auth: {
     Cognito: {
       userPoolId: import.meta.env.VITE_COGNITO_USER_POOL_ID || 'us-east-2_tEs8nS25e',
-      userPoolClientId: import.meta.env.VITE_COGNITO_CLIENT_ID || '432863qgtppsaprhr5m4iak3l2',
+      userPoolClientId: import.meta.env.VITE_COGNITO_CLIENT_ID || '6ed6r31sgn80u7bscu3u5q6ndu',
       signUpVerificationMethod: 'code',
     }
   },
