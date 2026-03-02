@@ -10,13 +10,13 @@
 
 const awsConfig = {
   // AWS Region
-  region: import.meta.env.VITE_AWS_REGION || 'us-east-1',
+  region: import.meta.env.VITE_AWS_REGION || 'us-east-2',
 
   // Cognito Configuration
   Auth: {
     Cognito: {
-      userPoolId: import.meta.env.VITE_COGNITO_USER_POOL_ID || 'YOUR_USER_POOL_ID',
-      userPoolClientId: import.meta.env.VITE_COGNITO_CLIENT_ID || 'YOUR_CLIENT_ID',
+      userPoolId: import.meta.env.VITE_COGNITO_USER_POOL_ID || 'us-east-2_tEs8nS25e',
+      userPoolClientId: import.meta.env.VITE_COGNITO_CLIENT_ID || '432863qgtppsaprhr5m4iak3l2',
       signUpVerificationMethod: 'code',
     }
   },
