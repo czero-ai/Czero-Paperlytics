@@ -9,23 +9,10 @@ import { Amplify } from 'aws-amplify';
 import { signIn, signOut, signUp as cognitoSignUp, confirmSignUp as cognitoConfirmSignUp, getCurrentUser, fetchAuthSession } from 'aws-amplify/auth';
 import awsConfig from '../config/aws-exports';
 
-// Debug: Log raw awsConfig
-console.log('Raw awsConfig:', JSON.stringify(awsConfig, null, 2));
+// Get Cognito config from aws-exports
+const { userPoolId, userPoolClientId } = awsConfig.Auth.Cognito;
 
-// Cognito User Pool ID format: us-east-2_XXXXXXXX (region_id)
-// Cognito Client ID format: alphanumeric string like 6ed6r31sgn80u7bscu3u5q6ndu
-const COGNITO_USER_POOL_ID = 'us-east-2_tEs8nS25e';
-const COGNITO_CLIENT_ID = '6ed6r31sgn80u7bscu3u5q6ndu';
-
-// Use values from aws-exports if available, otherwise use defaults
-const userPoolId = awsConfig?.Auth?.Cognito?.userPoolId || COGNITO_USER_POOL_ID;
-const userPoolClientId = awsConfig?.Auth?.Cognito?.userPoolClientId || COGNITO_CLIENT_ID;
-
-// Validate: Pool ID should contain underscore (region_xxx format)
-const finalUserPoolId = userPoolId.includes('_') ? userPoolId : COGNITO_USER_POOL_ID;
-const finalUserPoolClientId = !userPoolClientId.includes('_') ? userPoolClientId : COGNITO_CLIENT_ID;
-
-console.log('Final Cognito config:', { userPoolId: finalUserPoolId, userPoolClientId: finalUserPoolClientId });
+console.log('Cognito config:', { userPoolId, userPoolClientId });
 
 // Build Cognito configuration for Amplify v6
 const cognitoConfig = {
