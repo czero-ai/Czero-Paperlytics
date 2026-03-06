@@ -1,19 +1,26 @@
 /**
  * Authentication Service
  *
- * Provides authentication using AWS Cognito via aws-exports.js configuration.
+ * Provides authentication using AWS Cognito.
+ * Configuration loaded from aws-exports.js
  */
 
 import { Amplify } from 'aws-amplify';
 import { signIn, signOut, signUp as cognitoSignUp, confirmSignUp as cognitoConfirmSignUp, getCurrentUser, fetchAuthSession } from 'aws-amplify/auth';
 import awsConfig from '../config/aws-exports';
 
-// Build Cognito configuration from aws-exports
+// Get Cognito config from aws-exports (with fallback for safety)
+const userPoolId = awsConfig?.Auth?.Cognito?.userPoolId || 'us-east-2_tEs8nS25e';
+const userPoolClientId = awsConfig?.Auth?.Cognito?.userPoolClientId || '6ed6r31sgn80u7bscu3u5q6ndu';
+
+console.log('Loading Cognito config:', { userPoolId, userPoolClientId });
+
+// Build Cognito configuration for Amplify v6
 const cognitoConfig = {
   Auth: {
     Cognito: {
-      userPoolId: awsConfig.Auth.Cognito.userPoolId,
-      userPoolClientId: awsConfig.Auth.Cognito.userPoolClientId,
+      userPoolId: userPoolId,
+      userPoolClientId: userPoolClientId,
       loginWith: {
         username: true,
         email: false,
@@ -23,9 +30,9 @@ const cognitoConfig = {
   }
 };
 
-// Initialize Amplify with configuration from aws-exports
+// Initialize Amplify
 Amplify.configure(cognitoConfig);
-console.log('Amplify configured with Cognito from aws-exports');
+console.log('Amplify configured with Cognito');
 
 /**
  * Sign in user with username and password via Cognito
