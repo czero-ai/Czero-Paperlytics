@@ -214,5 +214,5 @@ with open('docs/sct_features_ultimate.txt', 'r') as f:
 
 ## Contact & Resources
 
-- Project Location: `/home/madhusoodhantg/Documents/Czero/sct_prediction_project/`
+- Project Location: `/home/madhusoodhantg/Documents/Czero/industrial-monitor/sct_prediction_project/`
 - Related Project: `industrial-monitor/` (React dashboard)
