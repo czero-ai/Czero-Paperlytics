@@ -1,24 +1,95 @@
-# Paperlytics - Industrial Paper Manufacturing Monitor
+# Paperlytics
 
-Real-time monitoring and prediction system for paper manufacturing processes. Combines a **React dashboard** with **Machine Learning models** to predict and visualize key manufacturing metrics.
+**Real-time Industrial Monitoring System for Paper Manufacturing**
+
+A comprehensive solution combining a **React-based dashboard** with **Machine Learning prediction models** to monitor, analyze, and predict key manufacturing metrics in paper production facilities.
+
+![React](https://img.shields.io/badge/React-18.x-61DAFB?logo=react)
+![Vite](https://img.shields.io/badge/Vite-5.x-646CFF?logo=vite)
+![TailwindCSS](https://img.shields.io/badge/Tailwind-3.x-06B6D4?logo=tailwindcss)
+![AWS](https://img.shields.io/badge/AWS-Amplify-FF9900?logo=amazonaws)
+![Python](https://img.shields.io/badge/Python-3.8+-3776AB?logo=python)
+
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Features](#features)
+- [Quick Start](#quick-start)
+- [Project Structure](#project-structure)
+- [Dashboard Application](#dashboard-application)
+- [Machine Learning Models](#machine-learning-models)
+- [Technology Stack](#technology-stack)
+- [Configuration](#configuration)
+- [Deployment](#deployment)
+- [Documentation](#documentation)
+- [Development Guide](#development-guide)
+
+---
+
+## Overview
+
+Paperlytics is an industrial monitoring platform designed for paper manufacturing facilities. It provides:
+
+1. **Real-time Dashboard** - Monitor 66+ process variables with live updates
+2. **SCT Prediction** - Predict paper strength (Short Span Compression Test) with R²=0.7027
+3. **Machine Speed Prediction** - Forecast machine speed using 46 optimized features
+4. **User Authentication** - Secure access via AWS Cognito
+5. **Responsive Design** - Works on desktop, tablet, and mobile devices
+
+---
+
+## Features
+
+### Dashboard
+- Live monitoring of process variables
+- Interactive charts and visualizations
+- Customizable watchlist for favorite variables
+- Dark/Light theme support
+- Action items and alerts panel
+- Auto-refresh with configurable intervals
+
+### Machine Learning
+- **SCT Prediction Model**: Gradient Boosting with 360+ engineered features
+- **Machine Speed Model**: Optimized model with 46 selected variables
+- Pre-trained models ready for inference
+- SHAP-based feature importance analysis
+
+### Security
+- AWS Cognito user authentication
+- Email verification for new users
+- Session management
 
 ---
 
 ## Quick Start
 
+### Prerequisites
+
+- **Node.js 18+** and npm
+- **Python 3.8+** (for ML work)
+- **Git**
+
+### Installation
+
 ```bash
-# Clone the repository
+# 1. Clone the repository
 git clone https://github.com/czdeveloper25/Paperlytics.git
 cd Paperlytics
 
-# Install dependencies
+# 2. Install dependencies
 npm install
 
-# Start development server
+# 3. Start development server
 npm run dev
 ```
 
-Open http://localhost:5173 in your browser.
+Open **http://localhost:5173** in your browser.
+
+### Default Login
+
+Contact the administrator for login credentials, or create a new account via the Sign Up page.
 
 ---
 
@@ -27,292 +98,366 @@ Open http://localhost:5173 in your browser.
 ```
 Paperlytics/
 │
-├── src/                          # React Dashboard Application
-│   ├── components/               # UI Components
-│   ├── context/                  # React Context (state management)
-│   ├── services/                 # API & business logic
-│   ├── hooks/                    # Custom React hooks
-│   ├── data/                     # Static data & variable definitions
-│   ├── config/                   # AWS Cognito configuration
-│   ├── utils/                    # Helper functions
-│   └── scripts/                  # Python scripts for data simulation
+├── src/                              # React Dashboard Application
+│   ├── components/                   # UI Components (14 files)
+│   │   ├── Dashboard.jsx             # Main monitoring dashboard
+│   │   ├── Analytics.jsx             # Detailed variable analysis
+│   │   ├── Login.jsx                 # User login page
+│   │   ├── SignUp.jsx                # User registration
+│   │   ├── Sidebar.jsx               # Navigation sidebar
+│   │   ├── GlobalHeader.jsx          # Top header bar
+│   │   ├── SCTCard.jsx               # SCT variable display
+│   │   ├── StaticVariableCard.jsx    # Process variable cards
+│   │   ├── MiniChart.jsx             # Inline charts (Recharts)
+│   │   ├── SimpleMiniChart.jsx       # Lightweight charts
+│   │   ├── SearchWithAutocomplete.jsx# Variable search
+│   │   ├── ActionItemsTabContent.jsx # Alerts display
+│   │   ├── Toast.jsx                 # Notifications
+│   │   └── Icons.jsx                 # SVG icons
+│   │
+│   ├── context/                      # React Context Providers
+│   │   ├── SCTContext.jsx            # Live SCT data state
+│   │   ├── ThemeContext.jsx          # Dark/light theme
+│   │   ├── SidebarContext.jsx        # Sidebar state
+│   │   ├── WishlistContext.jsx       # Favorite variables
+│   │   └── VariableRefreshContext.jsx# Auto-refresh config
+│   │
+│   ├── services/                     # Business Logic
+│   │   ├── authService.js            # AWS Cognito auth
+│   │   ├── variableService.js        # Variable data fetching
+│   │   └── sctService.js             # SCT data operations
+│   │
+│   ├── hooks/                        # Custom React Hooks
+│   │   ├── useSCTData.js             # Live data subscription
+│   │   ├── useVariableRefresh.js     # Refresh logic
+│   │   └── useVariableAutoRefresh.js # Interval refresh
+│   │
+│   ├── data/                         # Static Data
+│   │   ├── processVariables.js       # 66 variable definitions
+│   │   ├── variableDefinitions.js    # Detailed specs
+│   │   └── sctData.js                # SCT historical data
+│   │
+│   ├── config/                       # Configuration
+│   │   └── aws-exports.js            # AWS Cognito config
+│   │
+│   ├── utils/                        # Utilities
+│   │   ├── statusCalculator.js       # Status calculations
+│   │   └── actionInstructions.js     # Alert instructions
+│   │
+│   ├── scripts/                      # Python Scripts
+│   │   ├── dummysct.py               # SCT data simulation
+│   │   └── machine_speed_prediction.py # ML prediction script
+│   │
+│   ├── App.jsx                       # Main app component
+│   ├── main.jsx                      # Entry point
+│   ├── App.css                       # App styles
+│   └── index.css                     # Global styles
 │
-├── machine_speed_project/        # Machine Speed Prediction ML
-│   ├── models/                   # Trained ML models (.joblib)
-│   ├── docs/                     # Documentation
-│   ├── results/                  # Analysis results & metrics
-│   ├── visualizations/           # Model performance charts
-│   └── PROJECT_GUIDE.md          # Detailed ML project guide
+├── machine_speed_project/            # Machine Speed ML Project
+│   ├── models/                       # Trained models (.joblib)
+│   ├── docs/                         # Documentation
+│   ├── results/                      # Analysis CSVs
+│   ├── visualizations/               # Performance plots
+│   ├── plots/                        # Standard ML plots
+│   ├── model_comparison_plots/       # Model comparisons
+│   └── PROJECT_GUIDE.md              # Complete guide
 │
-├── sct_prediction_project/       # SCT (Paper Strength) Prediction ML
-│   ├── models/                   # Trained ML models (.joblib)
-│   ├── notebooks/                # Jupyter analysis notebooks
-│   ├── scripts/                  # Training scripts (Python)
-│   ├── results/                  # Analysis results & metrics
-│   ├── visualizations/           # Model performance charts
-│   ├── docs/                     # Documentation
-│   └── PROJECT_GUIDE.md          # Detailed ML project guide
+├── sct_prediction_project/           # SCT Prediction ML Project
+│   ├── models/                       # Trained models (.joblib)
+│   ├── notebooks/                    # Jupyter notebooks
+│   ├── scripts/                      # Training scripts
+│   ├── results/                      # Analysis results
+│   ├── visualizations/               # Performance plots
+│   ├── docs/                         # Documentation
+│   ├── config/                       # Production config
+│   └── PROJECT_GUIDE.md              # Complete guide
 │
-├── public/                       # Static assets
-├── DASHBOARD_GUIDE.md            # React dashboard documentation
-└── [config files]                # Vite, Tailwind, ESLint configs
+├── public/                           # Static assets
+├── .github/workflows/                # CI/CD pipelines
+│
+├── package.json                      # npm dependencies
+├── vite.config.js                    # Vite configuration
+├── tailwind.config.js                # Tailwind CSS config
+├── amplify.yml                       # AWS Amplify config
+├── DASHBOARD_GUIDE.md                # Dashboard documentation
+└── README.md                         # This file
 ```
 
 ---
 
-## What's Inside
+## Dashboard Application
 
-### 1. React Dashboard (`src/`)
+### Components Overview
 
-A real-time monitoring dashboard built with React + Vite + Tailwind CSS.
+| Component | Purpose | Key Features |
+|-----------|---------|--------------|
+| **Dashboard** | Main view | Live metrics, variable grid, status indicators |
+| **Analytics** | Deep analysis | Historical charts, trend analysis, correlations |
+| **Login/SignUp** | Authentication | AWS Cognito integration, email verification |
+| **Sidebar** | Navigation | Collapsible, responsive, theme toggle |
+| **SCTCard** | SCT display | Real-time value, status color, mini chart |
+| **StaticVariableCard** | Variables | Process values, thresholds, trends |
 
-#### Components (`src/components/`)
-| Component | Description |
-|-----------|-------------|
-| `Dashboard.jsx` | Main monitoring view with live metrics |
-| `Analytics.jsx` | Detailed variable analysis & charts |
-| `Login.jsx` | User authentication (AWS Cognito) |
-| `SignUp.jsx` | User registration |
-| `Sidebar.jsx` | Navigation sidebar |
-| `GlobalHeader.jsx` | Top header with user info |
-| `SCTCard.jsx` | Live SCT variable display card |
-| `StaticVariableCard.jsx` | Process variable cards |
-| `MiniChart.jsx` | Small inline charts (Recharts) |
-| `SimpleMiniChart.jsx` | Lightweight chart variant |
-| `Toast.jsx` | Notification toasts |
-| `ActionItemsTabContent.jsx` | Alert/action items display |
+### State Management
 
-#### State Management (`src/context/`)
-| Context | Purpose |
-|---------|---------|
-| `SCTContext.jsx` | Live SCT data state |
-| `ThemeContext.jsx` | Dark/light theme toggle |
-| `SidebarContext.jsx` | Sidebar open/close state |
-| `WishlistContext.jsx` | Favorite variables list |
-| `VariableRefreshContext.jsx` | Auto-refresh configuration |
+The app uses React Context for global state:
 
-#### Services (`src/services/`)
-| Service | Purpose |
-|---------|---------|
-| `authService.js` | AWS Cognito authentication |
-| `variableService.js` | Fetch variable data |
-| `sctService.js` | SCT-specific data operations |
+```jsx
+// Available contexts
+import { useSCT } from './context/SCTContext';           // Live SCT data
+import { useTheme } from './context/ThemeContext';       // Theme toggle
+import { useSidebar } from './context/SidebarContext';   // Sidebar state
+import { useWishlist } from './context/WishlistContext'; // Favorites
+```
 
-#### Hooks (`src/hooks/`)
-| Hook | Purpose |
-|------|---------|
-| `useSCTData.js` | Subscribe to live SCT data |
-| `useVariableRefresh.js` | Auto-refresh logic |
-| `useVariableAutoRefresh.js` | Enhanced refresh with intervals |
+### Authentication Flow
 
-#### Data (`src/data/`)
-| File | Purpose |
-|------|---------|
-| `processVariables.js` | 66 process variable definitions |
-| `variableDefinitions.js` | Detailed variable specifications |
-| `sctData.js` | SCT historical data |
-
-#### Configuration (`src/config/`)
-| File | Purpose |
-|------|---------|
-| `aws-exports.js` | AWS Cognito & API configuration |
+```
+User → Login Page → AWS Cognito → JWT Token → Authenticated Session
+                 ↓
+          Sign Up → Email Verification → Account Created
+```
 
 ---
 
-### 2. Machine Speed Prediction (`machine_speed_project/`)
+## Machine Learning Models
 
-ML project to predict paper machine speed (DRV39) using process variables.
+### 1. SCT Prediction Model
 
-#### Key Files
-| File/Folder | Description |
-|-------------|-------------|
-| `models/analysis_55_model_A_improved.joblib` | **Best model** - Gradient Boosting |
-| `models/analysis_55_model_A_gb.joblib` | Original Model A |
-| `models/analysis_55_model_B_gb.joblib` | Alternative Model B |
-| `models/analysis_55_model_C_gb.joblib` | Alternative Model C |
-| `results/analysis_55_model_a_46_variables.csv` | 46 selected features |
-| `results/30min_feature_importance.csv` | Feature importance scores |
-| `visualizations/` | Model performance plots |
-| `docs/ANALYSIS_REPORT.md` | Detailed analysis findings |
-| `PROJECT_GUIDE.md` | Complete project documentation |
+Predicts **Short Span Compression Test** values - a measure of paper edgewise strength.
 
-#### Model Performance
-- **Data Range:** Oct 2018 - Oct 2022 (4 years)
-- **Variables:** 46 selected from 59 candidates
-- **Prediction Resolution:** 30 minutes
-
----
-
-### 3. SCT Prediction (`sct_prediction_project/`)
-
-ML project to predict SCT (Short Span Compression Test) - paper edgewise strength.
-
-#### Key Files
-| File/Folder | Description |
-|-------------|-------------|
-| `models/sct_model_ultimate.joblib` | **Best model** (R²=0.7027) |
-| `models/sct_final_model.joblib` | Simplified production model |
-| `notebooks/analysis.ipynb` | Main analysis notebook |
-| `scripts/part9_aggressive_fixes.py` | Best training script |
-| `results/sct_shap_importance.csv` | Feature importance (SHAP) |
-| `config/sct_production_config.json` | Production deployment config |
-| `docs/backstory_sct.md` | Project background |
-| `PROJECT_GUIDE.md` | Complete project documentation |
-
-#### Model Performance
 | Metric | Value |
 |--------|-------|
-| Test R² | 0.7027 |
-| MAE | 0.88 lbs |
-| Baseline R² | 0.398 |
-| Target R² | 0.84 |
+| **Model Type** | Gradient Boosting |
+| **Test R²** | 0.7027 |
+| **MAE** | 0.88 lbs |
+| **Features** | 360+ engineered |
+| **Data Range** | May 2019 - Oct 2022 |
 
-#### Top Features (SHAP Importance)
-1. `lag90_Rush_Drag_Current` (0.571)
-2. `prev_sct_90min` (0.476)
-3. `roll60_mean_Now_BW` (0.363)
-4. `lag90_Now_BW` (0.233)
-5. `lag90_Machine_Speed` (0.216)
+**Top Predictive Features:**
+1. `lag90_Rush_Drag_Current` - 90-min lagged rush drag
+2. `prev_sct_90min` - Previous SCT value
+3. `roll60_mean_Now_BW` - 60-min rolling basis weight
+4. `lag90_Now_BW` - 90-min lagged basis weight
+5. `lag90_Machine_Speed` - 90-min lagged speed
+
+**Usage:**
+```python
+import joblib
+
+# Load model
+model = joblib.load('sct_prediction_project/models/sct_model_ultimate.joblib')
+scaler = joblib.load('sct_prediction_project/models/sct_scaler_ultimate.joblib')
+
+# Make prediction
+X_scaled = scaler.transform(X)
+prediction = model.predict(X_scaled)
+```
+
+### 2. Machine Speed Prediction Model
+
+Predicts **Machine Speed (DRV39)** - paper machine operating speed in FPM.
+
+| Metric | Value |
+|--------|-------|
+| **Model Type** | Gradient Boosting |
+| **Features** | 46 selected variables |
+| **Data Range** | Oct 2018 - Oct 2022 |
+| **Resolution** | 30 minutes |
+
+**Usage:**
+```python
+import joblib
+
+# Load model
+model = joblib.load('machine_speed_project/models/analysis_55_model_A_improved.joblib')
+metadata = joblib.load('machine_speed_project/models/analysis_55_model_A_improved_metadata.joblib')
+
+# Make prediction
+prediction = model.predict(X)
+```
 
 ---
 
 ## Technology Stack
 
 ### Frontend
-- **React 18** - UI framework
-- **Vite** - Build tool & dev server
-- **Tailwind CSS** - Styling
-- **Recharts** - Data visualization
-- **AWS Cognito** - Authentication
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| React | 18.x | UI Framework |
+| Vite | 5.x | Build Tool |
+| Tailwind CSS | 3.x | Styling |
+| Recharts | 2.x | Charts |
+| AWS Amplify | 6.x | Auth SDK |
+
+### Backend / Infrastructure
+| Technology | Purpose |
+|------------|---------|
+| AWS Cognito | User authentication |
+| AWS Amplify | Hosting & CI/CD |
+| GitHub Actions | Deployment automation |
 
 ### Machine Learning
-- **Python 3.x**
-- **scikit-learn** - ML models (Gradient Boosting, Random Forest)
-- **XGBoost / LightGBM** - Boosting models
-- **pandas / numpy** - Data processing
-- **SHAP** - Model interpretability
-- **joblib** - Model serialization
-
-### Deployment
-- **AWS Amplify** - Hosting & CI/CD
-- **GitHub Actions** - Automated deployment
+| Technology | Purpose |
+|------------|---------|
+| Python 3.8+ | ML development |
+| scikit-learn | Model training |
+| XGBoost | Gradient boosting |
+| SHAP | Feature importance |
+| pandas/numpy | Data processing |
+| joblib | Model serialization |
 
 ---
 
-## Getting Started for Developers
+## Configuration
 
-### Prerequisites
-- Node.js 18+
-- npm or yarn
-- Python 3.8+ (for ML work)
+### AWS Cognito Setup
 
-### 1. Run the Dashboard
+The app uses AWS Cognito for authentication. Configuration is in `src/config/aws-exports.js`:
 
-```bash
-npm install
-npm run dev
+```javascript
+Auth: {
+  Cognito: {
+    userPoolId: 'us-east-2_XXXXXXXX',
+    userPoolClientId: 'XXXXXXXXXXXXXXXXXXXXXXXXXX',
+  }
+}
 ```
 
-### 2. Build for Production
+### Environment Variables (Optional)
 
-```bash
-npm run build
-```
+Create a `.env` file for custom configuration:
 
-### 3. Environment Variables
-
-Copy `.env.example` to `.env` and configure:
 ```env
-VITE_AWS_REGION=your-region
-VITE_USER_POOL_ID=your-pool-id
-VITE_USER_POOL_CLIENT_ID=your-client-id
-```
-
-### 4. Work with ML Models
-
-```python
-import joblib
-
-# Load SCT model
-model = joblib.load('sct_prediction_project/models/sct_model_ultimate.joblib')
-scaler = joblib.load('sct_prediction_project/models/sct_scaler_ultimate.joblib')
-
-# Load Machine Speed model
-speed_model = joblib.load('machine_speed_project/models/analysis_55_model_A_improved.joblib')
+VITE_AWS_REGION=us-east-2
+VITE_COGNITO_USER_POOL_ID=us-east-2_XXXXXXXX
+VITE_COGNITO_CLIENT_ID=XXXXXXXXXXXXXXXXXXXXXXXXXX
 ```
 
 ---
 
-## Key Documentation
+## Deployment
 
-| Document | Location | Purpose |
-|----------|----------|---------|
-| Dashboard Guide | `DASHBOARD_GUIDE.md` | React app documentation |
-| SCT Project Guide | `sct_prediction_project/PROJECT_GUIDE.md` | SCT ML documentation |
-| Speed Project Guide | `machine_speed_project/PROJECT_GUIDE.md` | Speed ML documentation |
-| Analysis Report | `machine_speed_project/docs/ANALYSIS_REPORT.md` | ML analysis findings |
-| AWS Deployment | `machine_speed_project/docs/AWS_DEPLOYMENT_PLAN.md` | Deployment guide |
+### AWS Amplify (Recommended)
 
----
+The project is configured for AWS Amplify deployment:
 
-## Data Files (Not in Repo)
+1. Connect your GitHub repository to Amplify Console
+2. Amplify will auto-detect the `amplify.yml` configuration
+3. Each push to `main` triggers automatic deployment
 
-Large data files are excluded from GitHub (`.gitignore`). They exist locally:
+### Manual Build
 
-| File | Size | Location |
-|------|------|----------|
-| `merged_variables.csv` | 881MB | `sct_prediction_project/data/` |
-| `selected_variables_merged.csv` | 438MB | `sct_prediction_project/data/` |
-| `analysis_55_imputed_data_clean.csv` | 955MB | `machine_speed_project/data/` |
-| `30min_full_predictions.csv` | 235MB | `machine_speed_project/data/` |
-
----
-
-## Scripts
-
-### Data Simulation
 ```bash
-# Run SCT data simulation (for dashboard testing)
+# Build for production
+npm run build
+
+# Output in dist/ folder
+```
+
+### Build Configuration
+
+See `amplify.yml`:
+```yaml
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+```
+
+---
+
+## Documentation
+
+| Document | Description |
+|----------|-------------|
+| [DASHBOARD_GUIDE.md](./DASHBOARD_GUIDE.md) | React dashboard documentation |
+| [SCT PROJECT_GUIDE.md](./sct_prediction_project/PROJECT_GUIDE.md) | SCT prediction ML guide |
+| [Machine Speed PROJECT_GUIDE.md](./machine_speed_project/PROJECT_GUIDE.md) | Speed prediction ML guide |
+| [ANALYSIS_REPORT.md](./machine_speed_project/docs/ANALYSIS_REPORT.md) | Detailed ML analysis |
+| [AWS_DEPLOYMENT_PLAN.md](./machine_speed_project/docs/AWS_DEPLOYMENT_PLAN.md) | AWS deployment guide |
+
+---
+
+## Development Guide
+
+### Running Locally
+
+```bash
+# Install dependencies
+npm install
+
+# Start dev server with hot reload
+npm run dev
+
+# Run linting
+npm run lint
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+```
+
+### Project Scripts
+
+| Script | Command | Description |
+|--------|---------|-------------|
+| Dev Server | `npm run dev` | Start development server |
+| Build | `npm run build` | Production build |
+| Preview | `npm run preview` | Preview production build |
+| Lint | `npm run lint` | Run ESLint |
+
+### Adding New Components
+
+1. Create component in `src/components/`
+2. Follow existing naming conventions (PascalCase)
+3. Use Tailwind CSS for styling
+4. Add to appropriate route in `App.jsx`
+
+### Working with ML Models
+
+```bash
+# Run SCT data simulation
 python src/scripts/dummysct.py
-```
 
-### ML Prediction
-```bash
-# Run machine speed prediction
+# Run machine speed predictions
 python src/scripts/machine_speed_prediction.py
 ```
 
 ---
 
-## Project Timeline
+## Data Files
 
-| Date | Milestone |
-|------|-----------|
-| Oct 2018 | Data collection started |
-| Feb 2026 | ML model development |
-| Feb 23 | Best models achieved (R²=0.7027) |
-| Mar 2 | Dashboard deployment |
-| Mar 6 | Repository organization |
+Large data files are excluded from the repository (see `.gitignore`). Required data files:
 
----
+| File | Size | Project |
+|------|------|---------|
+| `merged_variables.csv` | 881 MB | SCT Prediction |
+| `selected_variables_merged.csv` | 438 MB | SCT Prediction |
+| `analysis_55_imputed_data_clean.csv` | 955 MB | Machine Speed |
+| `30min_full_predictions.csv` | 235 MB | Machine Speed |
 
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+Contact the project maintainer for access to data files.
 
 ---
 
 ## License
 
-Private repository - All rights reserved.
+Private repository. All rights reserved.
 
 ---
 
-## Contact
+## Support
 
-- **Repository:** https://github.com/czdeveloper25/Paperlytics
-- **Project:** Paperlytics Industrial Monitor
+For issues or questions, contact the project maintainer.
