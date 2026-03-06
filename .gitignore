@@ -33,3 +33,12 @@ dist-ssr
 
 # Nested project folder (duplicate)
 industrial-monitor/
+
+# Large data files (too big for GitHub)
+machine_speed_project/data/*.csv
+machine_speed_project/data/*.xlsx
+machine_speed_project/notebooks/*.ipynb
+_TO_DELETE/
+
+# Keep small reference CSVs in results/
+!machine_speed_project/results/*.csv
