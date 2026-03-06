@@ -1,0 +1,17 @@
+Type,Description,Correlation,Priority
+Rolling,Now_BW_rolling_mean_120,0.6868061869593942,High
+Interaction,Now_BW / headbox_stilling_chamber_pressure,0.6578221806197854,High
+Interaction,rush_drag_current - machine_speed_drv39,0.6131499924230464,High
+Rolling,Now_BW_rolling_mean_60,0.6087153809202487,High
+Rolling,machine_speed_drv39_rolling_mean_15,-0.5924315351493674,High
+Rolling,machine_speed_drv39_rolling_mean_30,-0.5922618457997143,High
+Rolling,machine_speed_drv39_rolling_mean_5,-0.5893308801990309,High
+Interaction,Now_BW - machine_speed_drv39,0.5885118912190865,High
+Interaction,headbox_stilling_chamber_pressure - machine_speed_drv39,0.5850725289097779,High
+EMA,Now_BW_ema_50,0.5839530840916116,High
+EMA,machine_speed_drv39_ema_20,-0.5680657732625893,High
+EMA,machine_speed_drv39_ema_10,-0.5669642287919909,High
+Interaction,Now_BW x rush_drag_current,0.4852561198870402,High
+Rate of Change,headbox_stilling_chamber_pressure_rate_60,-0.08052262224392832,Medium
+Rate of Change,headbox_static_head_rate_60,-0.07174827822978996,Medium
+Rate of Change,machine_speed_drv39_rate_60,-0.0561589215928914,Medium

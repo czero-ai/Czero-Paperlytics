@@ -1,0 +1,14 @@
+Feature,Importance
+Now_BW,0.5670254442284447
+rush_drag_current,0.15973639231118078
+headbox_static_head,0.07727878754772724
+machine_speed_drv39,0.05814882772827711
+step_foil_box3_pressure,0.028199614632424735
+headbox_diff_pressure,0.02025390558589281
+pm_dilution_screen_pressure,0.018059787910130177
+3rd_dryer_section_pressure,0.016727645262558023
+headbox_dilution_pipe_pressure,0.014930069198983471
+uhle_box_tank3_level,0.014680636380816826
+stock_storage_tower_level,0.010081457696549313
+headbox_stilling_chamber_pressure,0.008933266278902197
+refiner1_kwhr,0.0059441652381125604

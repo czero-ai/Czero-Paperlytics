@@ -1,0 +1,14 @@
+Feature,Importance
+roll60_mean_Now_BW__FR1_BW1_CURV,0.46601522
+lag90_Rush_Drag_Current__HBVOITH1_RDCR,0.18065898
+prev_sct_90min,0.12006133
+lag90_Now_BW__FR1_BW1_CURV_ROUT,0.04849797
+lag90_PM_Dilution_Screen_Accepts_Pressure_Indi,0.027102668
+lag90_Headbox_Stilling_Chamber_Pressure_Indica,0.025909578
+lag90_Machine_Speed__DRV39,0.025443288
+lag90_Headbox_Flow__HBVOITH1_QTOT,0.022796549
+lag90_Wet_Suction_Box_No1_Sep_Outlet_Pressure_,0.022421205
+time_since_prev_sct,0.021921009
+roll60_mean_Machine_Speed__DRV39,0.019935885
+lag90_Step_Foil_Box_No3_Sep_Outlet_Press_Contr,0.019236445
+log_time_since_prev,0.0

@@ -1,0 +1,39 @@
+# SCT Prediction Model v4 - Feature List
+# Best Holdout R²: 0.5213
+# Best CV R²: 0.5631
+# Features: 34
+
+prev_SCT
+time_gap
+log_time_gap
+prev_SCT_rolling_5
+prev_SCT_deviation
+prev_SCT_trend
+roll60_mean_Now_BW
+roll60_mean_machine_speed_drv39
+roll60_mean_rush_drag_current
+lag90_Now_BW
+lag90_machine_speed_drv39
+lag90_rush_drag_current
+lag90_headbox_stilling_chamber_pressure
+lag90_headbox_flow
+lag90_pm_dilution_screen_pressure
+lag90_step_foil_box3_pressure
+lag90_wet_suction_box1_pressure
+Now_BW_sq
+machine_speed_drv39_sq
+rush_drag_current_sq
+BW_x_speed
+BW_x_rush
+BW_x_hbp
+jet_wire_ratio
+headbox_consistency
+pressure_flow_ratio
+bw_per_speed
+rush_per_bw
+quarter
+is_summer
+is_winter
+is_day_shift
+year_normalized
+time_gap_normalized

@@ -1,0 +1,16 @@
+# SCT Prediction Model - Final Optimized Features
+# Test R²: 0.5264
+# Overfit Gap: 0.0829
+# Ridge alpha: 5.0
+# Features: 10
+
+prev_SCT
+roll60_mean_Now_BW
+prev_SCT_rolling_5
+lag90_Now_BW
+Now_BW_sq
+jet_wire_ratio
+BW_x_rush
+lag90_rush_drag_current
+rush_per_bw
+roll60_mean_rush_drag_current

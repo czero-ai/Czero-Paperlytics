@@ -42,3 +42,6 @@ _TO_DELETE/
 
 # Keep small reference CSVs in results/
 !machine_speed_project/results/*.csv
+
+# SCT Prediction large data files
+sct_prediction_project/data/*.csv

@@ -1,0 +1,37 @@
+{
+  "model_type": "XGBoost",
+  "prediction_horizon_minutes": 90,
+  "features": [
+    "roll60_mean_Now_BW__FR1_BW1_CURV",
+    "lag90_Now_BW__FR1_BW1_CURV_ROUT",
+    "lag90_Headbox_Stilling_Chamber_Pressure_Indica",
+    "lag90_Machine_Speed__DRV39",
+    "roll60_mean_Machine_Speed__DRV39",
+    "lag90_PM_Dilution_Screen_Accepts_Pressure_Indi",
+    "lag90_Rush_Drag_Current__HBVOITH1_RDCR",
+    "lag90_Step_Foil_Box_No3_Sep_Outlet_Press_Contr",
+    "lag90_Headbox_Flow__HBVOITH1_QTOT",
+    "lag90_Wet_Suction_Box_No1_Sep_Outlet_Pressure_",
+    "prev_sct_90min",
+    "time_since_prev_sct",
+    "log_time_since_prev"
+  ],
+  "performance": {
+    "test_r2": 0.4663594986100611,
+    "test_mae": 1.063631647526488,
+    "test_rmse": 1.8012241863926437
+  },
+  "confidence_thresholds": {
+    "high": 0.8,
+    "medium": 0.6,
+    "low": 0.4
+  },
+  "alert_thresholds": {
+    "warning": 2.4662421862555215,
+    "alert": 3.6993632793832822,
+    "critical": 4.932484372511043
+  },
+  "max_gap_for_reliable_prediction_minutes": 360,
+  "periodic_prediction_interval_minutes": 15,
+  "retraining_frequency": "monthly"
+}
